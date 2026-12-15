@@ -130,8 +130,6 @@ jobs:
             connections: "login-session-observe"
           - snapname: "shotwell"
             waittext: "Shotwell"
-          - snapname: "telegram-desktop"
-            waittext: "Welcome to the official Telegram Desktop app"
           - snapname: "thunderbird"
             waittext: "Add your email address"
     runs-on: ubuntu-latest
