@@ -1144,7 +1144,7 @@ parts:
       - -Dpython3=true
       - -Dintrospection=true
       - -Dvapi=true
-      - -Ddemos=true
+      - -Ddemos=false
       - -Dglade_catalog=false
       - -Dgtk_doc=false
     build-environment: *buildenv
