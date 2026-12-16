@@ -1,0 +1,10 @@
+# False positive: the official snap from the store is built with ESM repositories
+# enabled, which we cannot enable on GitHub Actions. The ESM libmbedcrypto adds
+# these two symbols, so their absence in the CI build is not an ABI regression.
+[suppress_function]
+  symbol_name = mbedtls_chacha20_check_counter_wrap
+  change_kind = deleted-function
+
+[suppress_function]
+  symbol_name = mbedtls_psa_random_fork_safe_get_random
+  change_kind = deleted-function
