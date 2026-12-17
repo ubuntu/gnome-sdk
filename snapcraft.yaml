@@ -1127,8 +1127,39 @@ parts:
       - -Ddebug=true
     build-environment: *buildenv
 
-  libpeas:
+  libpeas-gi1:
     after: [ clutter-gtk, meson-deps, vala, gobject-introspection ]
+    source: https://gitlab.gnome.org/GNOME/libpeas.git
+    source-tag: 'libpeas-1.36.0' # frozen: last version before girepository-2.0
+# ext:updatesnap
+#   version-format:
+#     ignore: true
+    source-depth: 1
+    plugin: meson
+    meson-parameters:
+      - --prefix=/usr
+      - -Doptimization=3
+      - -Ddebug=true
+      - -Dpython2=true
+      - -Dpython3=true
+      - -Dintrospection=false
+      - -Dvapi=true
+      - -Ddemos=false
+      - -Dglade_catalog=false
+      - -Dgtk_doc=false
+    build-environment: *buildenv
+    build-packages:
+      - python3-dev
+      - python-gi-dev
+    stage:
+      # libpeas-1.0-0 is not fully co-installable with libpeas-1.0-1, because of the introspection library.
+      # ship only the old libraries so that existing consumers can still get past linking,
+      # but skip the old GIR typelib: pygobject is using GIRepository-3.0 and libpeas-1.0-0 wouldn't
+      # be able to load python plugins anyways.
+      - usr/lib/*/*.so.0*
+
+  libpeas:
+    after: [ clutter-gtk, meson-deps, vala, gobject-introspection, libpeas-gi1 ]
     source: https://gitlab.gnome.org/GNOME/libpeas.git
     source-tag: 'libpeas-1.38.1' # developers say that they don't want to break ABI, so it should be safe to always update
 # ext:updatesnap
@@ -1144,7 +1175,7 @@ parts:
       - -Dpython3=true
       - -Dintrospection=true
       - -Dvapi=true
-      - -Ddemos=true
+      - -Ddemos=false
       - -Dglade_catalog=false
       - -Dgtk_doc=false
     build-environment: *buildenv
