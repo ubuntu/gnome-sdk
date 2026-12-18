@@ -171,6 +171,7 @@ parts:
     stage-packages:
       - fcitx5-frontend-gtk3
       - fonts-noto-color-emoji
+      - fonts-ubuntu
       - gir1.2-ggit-1.0
       - gir1.2-gucharmap-2.90
       - gir1.2-vte-2.91
